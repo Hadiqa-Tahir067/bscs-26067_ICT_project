@@ -1,0 +1,80 @@
+Task 1: Create GitHub repository
+What I did: Created a new repository named bscs26067_ICT_project with a README file.
+Settings: repository name = bscs26067_ICT_project
+Problems and fixes: none
+Result: Repository created.
+
+Task 2: Create api_keys.txt
+What I did: Created a text file on my computer to keep my API keys. I did not upload it to GitHub.
+Settings: file name = api_keys.txt
+Problems and fixes: none
+Result: File created and kept private.
+
+Task 3: Groq account and API key
+What I did: Signed up at console.groq.com, opened API Keys, created a key and saved it in api_keys.txt.
+Problems and fixes: none
+Result: Groq API key created.
+
+Task 4: Pinecone account and API key
+What I did: Signed up at app.pinecone.io on the free plan, copied the API key and saved it in api_keys.txt.
+Settings: free plan
+Problems and fixes: none
+Result: Pinecone API key obtained.
+
+Task 5: Cloudflare account, Account ID and API token
+What I did: Signed up at dash.cloudflare.com, verified my email, created a Workers AI API token and copied my Account ID.
+Settings: embedding model = @cf/baai/bge-large-en-v1.5 (1024 dimensions)
+Problems and fixes: none.
+Result: Token and Account ID obtained.
+
+Task 6: Open the notebook and set up connections
+What I did: Uploaded the notebook to Colab, saved a copy as bscs26067_ICT_Lab13.ipynb and replaced the placeholders with my keys.
+Settings: API_URL model = @cf/baai/bge-large-en-v1.5, index name = bscs26067-chunk500
+Problems and fixes: I got syntax errors because the API token was not in quotes,fixed that.
+Result: Notebook cells ran without errors.
+
+Task 7: Pass the PDF and create embeddings
+What I did: Uploaded the PDF (Grokking Deep Learning), extracted its text, split it into chunks, created embeddings with Cloudflare and uploaded them to Pinecone.
+Settings: chunk_size=500, chunk_overlap=50, index = bscs26067-chunk500
+Problems and fixes: none
+Result: 260 chunks created, embedding dimensions 1024, chunks uploaded to Pinecone.
+
+Task 8: Write my own system prompt
+What I did: Replaced the reminder text in section 4 with my own system prompt and ran the cell.
+System prompt: You are a helpful assistant that answers questions about a provided PDF document.
+              Use only the context given to you from the document to answer.
+             If the answer is not in the context, say "I could not find this in the document" and do not
+             guess.
+             Keep answers clear and short (3-5 sentences), in simple language, and use bullet
+             points when listing items.
+Problems and fixes:none 
+Result: The chatbot answers using the PDF.
+
+Task 9: Create three indexes
+What I did: Created two more indexes with different chunk settings and uploaded the chunks to each.
+Settings:
+  Setup A: chunk_size=200, chunk_overlap=20, index = bscs26067-chunk200, chunks = 705
+  Setup B: chunk_size=500, chunk_overlap=50, index = bscs26067-chunk500, chunks = 260
+  Setup C: chunk_size=1000, chunk_overlap=100, index =  bscs26067-chunk1000, chunks = 133
+Problems and fixes: none
+Result: All three indexes are visible in my Pinecone dashboard.
+
+Task 10: Test all three indexes
+What I did: Asked the chatbot the same question on each index in a fresh chat.
+Settings: question = [What is the difference between parametric and nonparametric learning?]
+Problems and fixes: none
+Result:  Full answers and comparison are in my report.
+
+Task 11: Clean the notebook
+What I did: Replaced all API keys with placeholders and checked that no output shows a key.
+Problems and fixes: none
+Result: Notebook saved without keys.
+
+Task 12: Keep a log file
+What I did: Wrote log file.
+Result: Log file created.
+
+Task 13: Push work to GitHub
+What I did: Uploaded the notebook, the report PDF and this log file to my repository.
+Problems and fixes: none
+Result: Three files uploaded.
