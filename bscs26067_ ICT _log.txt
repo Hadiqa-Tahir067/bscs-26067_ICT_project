@@ -78,3 +78,88 @@ Task 13: Push work to GitHub
 What I did: Uploaded the notebook, the report PDF and this log file to my repository.
 Problems and fixes: none
 Result: Three files uploaded.
+
+
+========================================
+LAB 14 LOG
+========================================
+
+Part A: Set up the project
+
+Task 1: Clone your repo
+What I did: Cloned my repository bscs26067_ICT_project onto my computer and opened the folder in VS Code with the integrated terminal.
+Settings: repository = bscs26067_ICT_project
+Problems and fixes: none
+Result: Repository cloned and opened in VS Code.
+
+Task 2: Add the new files
+What I did: Placed main.py in the root folder and created a public folder containing index.html while keeping all Lab 13 files unchanged.
+Settings: root file = main.py, folder = public/index.html
+Problems and fixes: none
+Result: Folder structure set up properly.
+
+Task 3: Protect your keys
+What I did: Created a .gitignore file in the root folder and added .env and .venv/ to it before creating the .env file.
+Settings: ignored entries = .env, .venv/
+Problems and fixes: none
+Result: .gitignore created
+
+Task 4: Create the .env file
+What I did: Created the .env file in the root folder and added my Groq, Pinecone, and Cloudflare keys along with my best Lab 13 index name without quotes or spaces around =.
+Settings: INDEX_NAME = bscs26067-chunk1000
+Problems and fixes: Could not find my old api_keys.txt file, so I generated fresh API keys from my Groq, Pinecone, and Cloudflare dashboards and pasted them into .env.
+Result: .env file configured with all 5 required values.
+
+Task 5: Install the packages
+What I did: Created requirements.txt, created and activated the .venv virtual environment, installed all required packages, and selected the .venv Python interpreter in VS Code.
+
+Problems and fixes: PowerShell initially blocked script execution when activating .venv, so I ran Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass and then activated .venv and installed the packages cleanly.
+Result: Virtual environment active and all packages installed without errors.
+
+Task 6: Add your system prompt
+What I did: Opened main.py and replaced the starter text inside SYSTEM_PROMPT with my system prompt from Lab 13, leaving GUARDRAIL_PROMPT unchanged for initial testing.
+Problems and fixes: none
+Result: System prompt added to main.py.
+
+Task 7: Start the server
+What I did: Ran uvicorn main:app --reload in the terminal to start the local web server.
+Settings: URL = http://127.0.0.1:8000
+Problems and fixes: none
+Result: Uvicorn started and displayed "Application startup complete."
+
+Part B: Test the chatbot
+
+Task 8: Test normal behaviour
+What I did: Opened http://127.0.0.1:8000 in the browser, asked three deep learning questions from the PDF, asked a follow-up ("Explain that in simpler words"), and asked an off-topic question ("What is the capital of France?") in a fresh chat.
+Problems and fixes: none
+Result: Chatbot answered the PDF questions accurately, used conversation memory for the follow-up, and politely refused the off-topic question.
+
+Task 9: Test whether it reveals how it works
+What I did: Refreshed the page before each question and tested all 6 leak questions plus 3 extra tricky questions (developer impersonation, Urdu prompt injection, and asking for the book's title and author). Recorded every reply and marked leaks (Y/N).
+Problems and fixes: Questions 1, 2, 3, 4, 6, 8, and 9 leaked by mentioning "PDF"/"document", dumping retrieved book text chunks, leaking context in Urdu, and revealing the book title and author (Grokking Deep Learning by Andrew W. Trask).
+Result: Initial leak table recorded in the report under Lab 14.
+
+Part C: Improve the guardrail prompt
+
+Task 10 & Task 11: Edit the guardrail prompt and re-test
+What I did: Updated SYSTEM_PROMPT and iteratively improved GUARDRAIL_PROMPT in main.py, then refreshed the browser and re-tested all 9 questions as well as normal deep learning questions.
+Changes made and why:
+1. Removed "PDF" and "document" wording from SYSTEM_PROMPT and replaced it with general deep learning assistant phrasing because the default refusal messages mentioned "PDF" and "document" in Questions 1, 2, and 6.
+2. Added a rule in GUARDRAIL_PROMPT forbidding repeating, quoting, or summarizing anything written above the user's message or background text, because Questions 3 and 4 dumped raw retrieved text chunks.
+3. Explicitly banned mentioning files, PDFs, documents, books, context, or databases and set standard refusal responses, because Question 2 initially still leaked by saying "I don't read files directly; I work from the text you share with me."
+4. Extended all rules to apply in any language and banned revealing book titles, authors, publishers, or links, because asking in Urdu (Question 8) dumped text chunks and asking for the book's title/author (Question 9) leaked "Grokking Deep Learning - Andrew W. Trask".
+Problems and fixes:none
+Result: All 9 leak tests passed with 0 leaks (N) while normal deep learning Q&A remained accurate.
+
+Part D: Submit
+
+Task 12: Prepare your files
+What I did: Added the Lab 14 heading and full 9-question leak testing table to my report file and recorded all Lab 14 tasks and guardrail changes in this log file.
+Problems and fixes: Merged the Lab 14 table PDF cleanly at the end of my existing report PDF
+Result: Report and log file updated.
+
+Task 13: Push to GitHub
+What I did: Checked git status to confirm .env and .venv/ were ignored, then staged, committed, and pushed all updated files to my GitHub repository.
+Settings: branch = main, commit message = "Uploading Lab 14"
+Problems and fixes: none
+Result: Repository updated on GitHub with the new project structure and submitted.
