@@ -1,3 +1,5 @@
+lab 13 log :
+
 Task 1: Create GitHub repository
 What I did: Created a new repository named bscs26067_ICT_project with a README file.
 Settings: repository name = bscs26067_ICT_project
@@ -163,3 +165,59 @@ What I did: Checked git status to confirm .env and .venv/ were ignored, then sta
 Settings: branch = main, commit message = "Uploading Lab 14"
 Problems and fixes: none
 Result: Repository updated on GitHub with the new project structure and submitted.
+
+========================================
+LAB 15 LOG
+========================================
+
+Part A-C: Frontend redesign with AntiGravity
+
+What I asked AntiGravity: I asked the AntiGravity extension in VS Code to redesign my chatbot frontend as a clean dark-mode page. I told it to keep HTML, CSS and JavaScript in separate files (public/index.html, public/style.css, public/script.js) and not to change main.py, requirements.txt or .env.
+What I changed myself:
+  - index.html: changed the heading to "My Deep Learning Chatbot" and edited the input placeholder text.
+  - style.css: changed --bg-base from #121212 to #0b1120, changed --accent-1 from #6366f1 to #10b981, and increased the chat text size from 0.94rem to 1rem for readability.
+  - main.py: added GET routes for /style.css and /script.js.
+Problems and fixes: When I tested locally, the page had no styling and the buttons did not work. The browser console showed that style.css and script.js failed to load, because main.py only served index.html. I added routes for /style.css and /script.js.
+Result: Local chatbot showed the new dark design and worked correctly.
+
+Part D: Deploy on Vercel
+
+Task 5: Create Vercel account
+What I did: Signed up at vercel.com on the free Hobby plan using Continue with GitHub.
+Settings: plan = Hobby
+Problems and fixes: none
+Result: Vercel account created.
+
+Task 6: Import repo
+What I did: Imported my GitHub repository from the Vercel dashboard.
+Problems and fixes: underscores in my repo name caused a naming error. I selected my GitHub account (Hadiqa-Tahir067) and renamed the repo and project to lowercase with hyphens.
+Result: Repository imported as bscs-26067-ict-project.
+
+Task 7: Configure project
+What I did: Checked the framework preset and left the root directory and build settings as they were. I did not create vercel.json.
+Settings: project name = bscs-26067-ict-project, root directory = ./
+Problems and fixes: none
+Result: Project configured.
+
+Task 8: Add environment variables
+What I did: Added GROQ_API_KEY, PINECONE_API_KEY, INDEX_NAME, CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN under Settings > Environment Variables, with no quotes around the values.
+Problems and fixes: I forgot to add the variables before my first deploy, so the page loaded but the chatbot could not answer. I added all five afterwards and redeployed.
+Result: All 5 variables added.
+
+Task 9: Deploy
+What I did: Deployed the project and redeployed after adding the variables.
+Problems and fixes: none
+Result: Deployment status was Ready.
+Live link: https://bscs-26067-ict-project.vercel.app
+
+Task 10: Test live site
+What I did: Asked a deep learning question on the live site, then asked a follow-up asking for a simpler explanation.
+Problems and fixes: The first reply was a little slow (cold start), which is normal.
+Result: The chatbot answered correctly and remembered my earlier message, so the follow-up was explained in simpler words. The known limitation is that Vercel may forget earlier messages because its server memory is not permanent, but this did not happen in my test. Screenshot taken.
+
+Part E: Submit
+
+What I did: Added this log entry and the AI usage section to my report, then pushed to GitHub. Submitted my repo link, live Vercel link and screenshot.
+Settings: branch = main
+Problems and fixes: none
+Result: Repository updated and Vercel redeployed.

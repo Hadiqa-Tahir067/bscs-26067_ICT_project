@@ -1,0 +1,12 @@
+AI Usage (Labs 13 to 15)
+
+Where I used AI
+In Lab 15, I used the AntiGravity extension in VS Code to generate the first version of the frontend:
+ the HTML structure, the dark theme CSS and the JavaScript fetch code in the public folder.
+
+
+What I did myself
+In Labs 13 and 14, I built the RAG pipeline and the FastAPI backend myself, including the embeddings, 
+the Pinecone indexes,  system prompt and the guardrail prompt. 
+In Lab 15, I edited the heading, colors and font size by hand and added the /style.css and /script.js routes in main.py.
+ I also set up my accounts and keys, tested the chatbot, fixed errors, used Git, and deployed on Vercel with environment variables.
